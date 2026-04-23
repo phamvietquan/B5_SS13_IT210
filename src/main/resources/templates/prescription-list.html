@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Danh sách đơn thuốc</h2>
+
+<form action="/prescriptions/search">
+    <input name="code" placeholder="Nhập mã bệnh nhân"/>
+    <button>Tìm</button>
+</form>
+
+<a href="/prescriptions/create">Thêm mới</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Mã bệnh nhân</th>
+    </tr>
+    <tr th:each="p : ${list}">
+        <td th:text="${p.id}"></td>
+        <td th:text="${p.patientCode}"></td>
+    </tr>
+</table>
+</body>
+</html>
